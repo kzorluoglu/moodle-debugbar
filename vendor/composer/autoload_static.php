@@ -204,6 +204,7 @@ class ComposerStaticInit4f21101cd4e8ac5fc0bc4f3e3ee070bb
         'UnhandledMatchError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
         'ValueError' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
         'local_debugbar\\debugbar_manager' => __DIR__ . '/../..' . '/classes/debugbar_manager.php',
+        'local_debugbar\\hook\\callbacks\\after_config' => __DIR__ . '/../..' . '/classes/hook/callbacks/after_config.php',
         'local_debugbar\\hook_callbacks' => __DIR__ . '/../..' . '/classes/hook_callbacks.php',
     );
 

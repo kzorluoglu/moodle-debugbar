@@ -1,19 +1,19 @@
 <?php return array(
     'root' => array(
         'name' => 'moodle/local_debugbar',
-        'pretty_version' => '1.0.0+no-version-set',
-        'version' => '1.0.0.0',
-        'reference' => null,
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => 'd092d745dca71b32a7ea4645ce8b74084085c49e',
         'type' => 'moodle-local',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => true,
+        'dev' => false,
     ),
     'versions' => array(
         'moodle/local_debugbar' => array(
-            'pretty_version' => '1.0.0+no-version-set',
-            'version' => '1.0.0.0',
-            'reference' => null,
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'd092d745dca71b32a7ea4645ce8b74084085c49e',
             'type' => 'moodle-local',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

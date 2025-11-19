@@ -149,5 +149,6 @@ return array(
     'UnhandledMatchError' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/UnhandledMatchError.php',
     'ValueError' => $vendorDir . '/symfony/polyfill-php80/Resources/stubs/ValueError.php',
     'local_debugbar\\debugbar_manager' => $baseDir . '/classes/debugbar_manager.php',
+    'local_debugbar\\hook\\callbacks\\after_config' => $baseDir . '/classes/hook/callbacks/after_config.php',
     'local_debugbar\\hook_callbacks' => $baseDir . '/classes/hook_callbacks.php',
 );
