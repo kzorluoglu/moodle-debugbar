@@ -22,6 +22,7 @@ use DebugBar\JavascriptRenderer;
 use DebugBar\StandardDebugBar;
 use DebugBar\DataCollector\MessagesCollector;
 use DebugBar\DataCollector\TimeDataCollector;
+use local_debugbar\datacollector\MoodleSqlCollector;
 
 /**
  * Central manager for the local Debugbar plugin.
@@ -221,6 +222,11 @@ final class debugbar_manager {
             return;
         }
 
+        // Do not inject debugbar assets into AJAX or web service responses.
+        if ((defined('AJAX_SCRIPT') && AJAX_SCRIPT) || (defined('WS_SERVER') && WS_SERVER)) {
+            return;
+        }
+
         $headhtml = $this->get_head_html();
         if (empty($headhtml) === true) {
             return;
@@ -239,6 +245,11 @@ final class debugbar_manager {
             return;
         }
 
+        // Do not inject debugbar HTML into AJAX or web service responses — it corrupts JSON.
+        if ((defined('AJAX_SCRIPT') && AJAX_SCRIPT) || (defined('WS_SERVER') && WS_SERVER)) {
+            return;
+        }
+        
         $footerhtml = $this->get_footer_html();
         if (empty($footerhtml) === true) {
             return;
@@ -335,6 +346,7 @@ final class debugbar_manager {
     private function recover_collectors(): void {
         $this->recover_time_collector();
         $this->recover_messages_collector();
+        $this->register_sql_collector();
     }
 
     /**
@@ -379,6 +391,22 @@ final class debugbar_manager {
         }
 
         $this->messagescollector = $collector;
+    }
+
+    /**
+     * Registers the SQL query collector.
+     */
+    private function register_sql_collector(): void {
+        if ($this->debugbar === null) {
+            return;
+        }
+
+        try {
+            $collector = new MoodleSqlCollector();
+            $this->debugbar->addCollector($collector);
+        } catch (\Throwable $throwable) {
+            $this->log_debug('failed to add SQL collector: ' . $throwable->getMessage());
+        }
     }
 
     /**

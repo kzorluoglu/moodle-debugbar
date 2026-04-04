@@ -32,7 +32,17 @@ class after_config {
      * @param \core\hook\after_config $hook
      */
     public static function callback(\core\hook\after_config $hook): void {
-        \local_debugbar\debugbar_manager::init_early();
+        // Do not instrument AJAX or web-service requests — the wrapped $DB
+        // outlives the real mysqli connection and causes "mysqli object is
+        // already closed" errors that corrupt JSON responses.
+        if ((defined('AJAX_SCRIPT') && AJAX_SCRIPT) || (defined('WS_SERVER') && WS_SERVER)) {
+            return;
+        }
+
+        $result = \local_debugbar\debugbar_manager::init_early();
+        if ($result) {
+            \local_debugbar\db\db_swapper::swap();
+        }
     }
 }
 
